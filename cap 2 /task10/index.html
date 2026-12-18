@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic Performance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1 id="main-heading">Student Academic Performance Dashboard</h1>
+
+        <form id="performance-form">
+            <div class="form-sections">
+                <div class="section-card">
+                    <h2>Personal &amp; Course Details</h2>
+
+                    <label for="student-name">Student Name:</label>
+                    <input type="text" id="student-name" name="studentName" placeholder="Enter full name" required>
+
+                    <label for="student-id">Student ID:</label>
+                    <input type="number" id="student-id" name="studentId" placeholder="e.g., 101" min="1" required>
+
+                    <label for="course">Course:</label>
+                    <select id="course" name="course" required>
+                        <option value="">-- Select Course --</option>
+                        <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
+                        <option value="BCA">BCA</option>
+                        <option value="B.Tech Information Technology">B.Tech Information Technology</option>
+                    </select>
+
+                    <p class="group-label">Gender:</p>
+                    <div class="option-group">
+                        <label><input type="radio" name="gender" value="Male" checked> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                        <label><input type="radio" name="gender" value="Other"> Other</label>
+                    </div>
+
+                    <p class="group-label">Subjects Enrolled:</p>
+                    <div class="option-group">
+                        <label><input type="checkbox" name="subjects" value="Programming" checked> Programming</label>
+                        <label><input type="checkbox" name="subjects" value="Database Systems" checked> Database Systems</label>
+                        <label><input type="checkbox" name="subjects" value="Web Technologies" checked> Web Technologies</label>
+                    </div>
+
+                    <p class="group-label">Academic Guidelines:</p>
+                    <ul class="guidelines-list">
+                        <li>Minimum 40 marks required per subject to pass.</li>
+                        <li>Average marks determine final grade and promotion eligibility.</li>
+                    </ul>
+                </div>
+
+                <div class="section-card">
+                    <h2>Subject Marks (Out of 100)</h2>
+
+                    <label for="mark-sub1">Subject 1 Marks:</label>
+                    <input type="number" id="mark-sub1" name="markSub1" placeholder="0 - 100" min="0" max="100" required>
+
+                    <label for="mark-sub2">Subject 2 Marks:</label>
+                    <input type="number" id="mark-sub2" name="markSub2" placeholder="0 - 100" min="0" max="100" required>
+
+                    <label for="mark-sub3">Subject 3 Marks:</label>
+                    <input type="number" id="mark-sub3" name="markSub3" placeholder="0 - 100" min="0" max="100" required>
+
+                    <button type="submit" id="submit-btn">Calculate Performance</button>
+                </div>
+            </div>
+        </form>
+
+        <div id="output-panel" class="output-card"></div>
+    </div>
+
+    <script>
+        alert("Welcome to the Student Academic Performance Dashboard!");
+        let wantToCalculate = confirm("Do you want to calculate your academic performance?");
+
+        if (wantToCalculate) {
+            let promptName = prompt("Enter student's name (or leave blank to use form input):");
+            if (promptName && promptName.trim() !== "") {
+                document.getElementById("student-name").value = promptName.trim();
+            }
+        }
+
+        const form = document.getElementById("performance-form");
+        const outputPanel = document.getElementById("output-panel");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            let studentName = document.getElementById("student-name").value.trim();
+            let studentId = Number(document.getElementById("student-id").value);
+            let course = document.getElementById("course").value;
+            let genderEl = document.querySelector('input[name="gender"]:checked');
+            let gender = genderEl ? genderEl.value : "Not specified";
+
+            let selectedSubjects = Array.from(document.querySelectorAll('input[name="subjects"]:checked'))
+                .map(cb => cb.value);
+
+            let m1 = Number(document.getElementById("mark-sub1").value);
+            let m2 = Number(document.getElementById("mark-sub2").value);
+            let m3 = Number(document.getElementById("mark-sub3").value);
+
+            if (
+                isNaN(m1) || isNaN(m2) || isNaN(m3) ||
+                m1 < 0 || m1 > 100 ||
+                m2 < 0 || m2 > 100 ||
+                m3 < 0 || m3 > 100
+            ) {
+                outputPanel.innerHTML = "<p class='error-msg'>Error: Please enter valid marks between 0 and 100 for all three subjects.</p>";
+                return;
+            }
+
+            let totalMarks = m1 + m2 + m3;
+            let averageMarks = totalMarks / 3;
+
+            let passedAllSubjects = (m1 >= 40) && (m2 >= 40) && (m3 >= 40);
+
+            let grade;
+            if (!passedAllSubjects || averageMarks < 40) {
+                grade = "Fail";

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readers' Haven – Book Registration & Order Form</title>
+</head>
+<body>
+
+    <h2>Readers' Haven – Book Registration & Order Form</h2>
+
+    <form action="submit.html" target="_blank">
+
+        <input type="hidden" name="form_name" value="Readers Haven Book Order">
+
+        <label for="name">Customer Name:</label><br>
+        <input type="text" id="name" name="customer_name" placeholder="Enter your name"><br><br>
+
+        <label for="email">Email Address:</label><br>
+        <input type="email" id="email" name="customer_email" placeholder="Enter your email"><br><br>
+
+        <label for="mobile">Mobile Number:</label><br>
+        <input type="tel" id="mobile" name="customer_mobile" placeholder="Enter mobile number"><br><br>
+
+        <label for="age">Age:</label><br>
+        <input type="number" id="age" name="customer_age" placeholder="Enter age"><br><br>
+
+        <label for="pass">Password:</label><br>
+        <input type="password" id="pass" name="customer_pass" placeholder="Enter password"><br><br>
+
+        <label for="date">Delivery Date:</label><br>
+        <input type="date" id="date" name="delivery_date"><br><br>
+
+        <label for="time">Preferred Delivery Time:</label><br>
+        <input type="time" id="time" name="delivery_time"><br><br>
+
+        <label for="category">Favorite Book Category:</label><br>
+        <select id="category" name="category" required>
+            <option value="">-- Choose Category --</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Science">Science</option>
+            <option value="History">History</option>
+            <option value="Children's Books">Children's Books</option>
+        </select><br><br>
+
+
+        <label for="title">Book Title:</label><br>
+        <input type="text" id="title" name="book_title" placeholder="Enter book title"><br><br>
+
+        <label for="qty">Quantity:</label><br>
+        <input type="number" id="qty" name="quantity" min="1" value="1"><br><br>
+
+        <label>Preferred Payment Method:</label><br>
+        <input type="radio" id="cod" name="payment" value="Cash on Delivery">
+        <label for="cod">Cash on Delivery</label><br>
+        <input type="radio" id="online" name="payment" value="Online Payment">
+        <label for="online">Online Payment</label><br><br>
+
+        <label>Additional Services:</label><br>
+        <input type="checkbox" id="gift" name="services" value="Gift Wrapping">
+        <label for="gift">Gift Wrapping</label><br>
+        <input type="checkbox" id="bookmark" name="services" value="Bookmark">
+        <label for="bookmark">Bookmark</label><br>
+        <input type="checkbox" id="express" name="services" value="Express Delivery">
+        <label for="express">Express Delivery</label><br>
+        <input type="checkbox" id="card" name="services" value="Greeting Card">
+        <label for="card">Greeting Card</label><br><br>
+        <label for="file">Upload Reference File:</label><br>
+        <input type="file" id="file" name="reference_file" accept="image/*,.pdf"><br><br>
+
+        <label for="address">Delivery Address and Special Instructions:</label><br>
+        <textarea id="address" name="address" rows="4" cols="30" placeholder="Enter address here..."></textarea><br><br>
+
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+
+    </form>
+
+</body>
+</html>

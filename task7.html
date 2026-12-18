@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Map Explorer</title>
+</head>
+
+<body id="top">
+
+    <h1>World Map Explorer</h1>
+
+    <p>
+        Welcome to World Map Explorer!
+        Click on a country in the map to learn more about it.
+    </p>
+
+    <img src="world-map.jpg"
+         alt="World map showing different countries"
+         width="950"
+         height="500"
+         usemap="#worldmap">
+
+    <map name="worldmap">
+
+        <!-- Circle: United States -->
+        <area shape="circle"
+              coords="190,170,35"
+              href="https://www.usa.gov/"
+              alt="United States"
+              target="_blank">
+
+        <!-- Rectangle: United Kingdom -->
+        <area shape="rect"
+              coords="465,125,505,165"
+              href="https://www.gov.uk/"
+              alt="United Kingdom"
+              target="_blank">
+
+        <!-- Polygon: India -->
+        <area shape="poly"
+              coords="625,195,665,205,685,240,665,280,645,265,625,230"
+              href="https://www.india.gov.in/"
+              alt="India"
+              target="_blank">
+
+        <!-- Circle: Japan -->
+        <area shape="circle"
+              coords="790,190,25"
+              href="https://www.japan.go.jp/"
+              alt="Japan"
+              target="_blank">
+
+        <!-- Rectangle: Australia -->
+        <area shape="rect"
+              coords="770,325,875,390"
+              href="https://www.australia.gov.au/"
+              alt="Australia"
+              target="_blank">
+
+        <!-- Default: All remaining areas -->
+        <area shape="default"
+   href="https://www.un.org/"
+              alt="Other world regions"
+              target="_blank">
+
+    </map>
+
+    <h2>Explore Countries</h2>
+
+    <ul>
+        <li><a href="https://www.usa.gov/" target="_blank">United States</a></li>
+        <li><a href="https://www.gov.uk/" target="_blank">United Kingdom</a></li>
+        <li><a href="https://www.india.gov.in/" target="_blank">India</a></li>
+        <li><a href="https://www.japan.go.jp/" target="_blank">Japan</a></li>
+        <li><a href="https://www.australia.gov.au/" target="_blank">Australia</a></li>
+    </ul>
+
+    <p>
+        <a href="#top">Back to Top</a>
+    </p>
+
+</body>
+</html>

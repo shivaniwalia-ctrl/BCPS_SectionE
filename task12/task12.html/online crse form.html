@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Course Registration</title>
+</head>
+<body>
+
+    <h1>Online Course Registration</h1>
+
+    <form action="#" target="_blank" method="post"
+          enctype="multipart/form-data">
+
+        <input type="hidden" name="formName"
+               value="Online Course Registration">
+
+        <label for="name">Student Name:</label>
+        <input type="text" id="name" name="studentName"
+               placeholder="Enter your name" required>
+        <br><br>
+
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email"
+               placeholder="Enter your email" required>
+        <br><br>
+
+        <label for="mobile">Mobile Number:</label>
+        <input type="tel" id="mobile" name="mobile"
+               placeholder="Enter mobile number" required>
+        <br><br>
+
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age"
+               placeholder="Enter your age">
+        <br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password"
+               placeholder="Enter password" required>
+        <br><br>
+
+        <p>Gender:</p>
+
+        <input type="radio" id="male" name="gender"
+               value="Male" required>
+        <label for="male">Male</label>
+
+        <input type="radio" id="female" name="gender"
+               value="Female">
+        <label for="female">Female</label>
+
+        <input type="radio" id="other" name="gender"
+               value="Other">
+        <label for="other">Other</label>
+        <br><br>
+
+        <p>Skills:</p>
+
+        <input type="checkbox" id="html" name="skills"
+               value="HTML">
+        <label for="html">HTML</label>
+
+        <input type="checkbox" id="css" name="skills"
+               value="CSS">
+        <label for="css">CSS</label>
+
+  <input type="checkbox" id="js" name="skills"
+               value="JavaScript">
+        <label for="js">JavaScript</label>
+
+        <input type="checkbox" id="python" name="skills"
+               value="Python">
+        <label for="python">Python</label>
+        <br><br>
+
+        <label for="course">Select Course:</label>
+        <select id="course" name="course" required>
+            <option value="">Choose a course</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Python Programming">Python Programming</option>
+            <option value="Data Analytics">Data Analytics</option>
+            <option value="Digital Marketing">Digital Marketing</option>
+        </select>
+        <br><br>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob">
+        <br><br>
+
+        <label for="time">Preferred Class Time:</label>
+        <input type="time" id="time" name="classTime">
+        <br><br>
+
+        <label for="address">Address / Additional Information:</label>
+        <br>
+        <textarea id="address" name="address" rows="5"
+                  cols="40"
+                  placeholder="Enter your address or additional information"></textarea>
+        <br><br>
+
+        <label for="document">Upload Document or Photograph:</label>
+        <input type="file" id="document" name="document">
+        <br><br>
+
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+
+    </form>
+
+</body>
+</html>
